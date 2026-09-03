@@ -6,15 +6,15 @@
 import java.util.Scanner;
 
 public class GuessNumber
-{
+{ // beginning of Class
 	public static void main(String[] args)
-	{		
+	{	// beginning of mainMethod	
 		final int RANDOM_MULTIPLIER = 100;
-
+		// constant declared, initialized & assigned to value 100
 		int number = (int) (Math.random() * RANDOM_MULTIPLIER) + 1;
 
 		Scanner keyboardInput = new Scanner(System.in);
-		
+		// Scanner class is stated & an object is created, assigned to reference variable named keyboardInput
 		System.out.println("Guess a magic number between 0 and 100");
 
 		int guess = -1;
@@ -38,5 +38,5 @@ public class GuessNumber
 			}
 		}
 
-	}//end of main
+	}//end of mainMethod
 }//end of class
