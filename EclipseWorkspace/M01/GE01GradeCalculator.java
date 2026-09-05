@@ -1,3 +1,11 @@
+/*
+ *  Name: Sophia Marquez
+ *  Class: CS1050-003 T/TH
+ *  Description: Guided Exploration 01      
+ *  The program will calculate a final grade for this class based on the category weights 
+ */
+
+
 // import utility package & Scanner Class
 import java.util.Scanner;
 
@@ -72,17 +80,9 @@ public class GE01GradeCalculator
 	// display F D percentage
 	System.out.println("Your Final Demostration percentage is " + percentForFD);
 	// display final grade
-	System.out.println("Your overall Final Grade is " + finalGrade + "!");
+	System.out.println("Your overall course Final Grade is " + finalGrade + "!");
 	
-	
-		
-		
-		
-		
-		
-		
-		
-
+	//close Scanner Class
+	inputForGrades.close();
 	} // end of mainMethod
-
 } // end of Class
