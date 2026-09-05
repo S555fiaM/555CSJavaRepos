@@ -41,11 +41,38 @@ public class GE01GradeCalculator
 	// construct double for the P grade that user inputs
 	double gradeForP = inputForGrades.nextDouble();
 	//prompt user to enter grade for F D
-	System.out.println("Type your grade for Final Demonstration");
+	System.out.println("Type your grade for Final Demonstration:");
 	// construct double for the F D grade that user inputs
 	double gradeForFD = inputForGrades.nextDouble();
 	
+	// calculate the percentage for C P & store as double
+	double percentForCP = (gradeForCP * CLASS_PARTICIPATION);
+	// calculate the percentage for G E & store as double
+	double percentForGE = (gradeForGE * GUIDED_EXPLORATIONS);
+	// calculate the percentage for Q & store as double
+	double percentForQ = (gradeForQ * QUIZZES);
+	// calculate the percentage for P & store as double
+	double percentForP = (gradeForP * PROJECTS);
+	// calculate the percentage for F D & store as double
+	double percentForFD = (gradeForFD * FINAL_DEMONSTRATION);
 	
+	//calculate the final grade using the stored percentages
+	double finalGrade = (percentForCP + percentForGE 
+						+ percentForQ + percentForP
+						+ percentForFD);
+	
+	// display C P percentage
+	System.out.println("Your Class Participation percentage is " + percentForCP);
+	// display G E percentage
+	System.out.println("Your Guided Explorations percentage is " + percentForGE);
+	// display Q percentage
+	System.out.println("Your Quizzes percentage is " + percentForQ);
+	// display P percentage
+	System.out.println("Your Projects percentage is " + percentForP);
+	// display F D percentage
+	System.out.println("Your Final Demostration percentage is " + percentForFD);
+	// display final grade
+	System.out.println("Your overall Final Grade is " + finalGrade + "!");
 	
 	
 		
