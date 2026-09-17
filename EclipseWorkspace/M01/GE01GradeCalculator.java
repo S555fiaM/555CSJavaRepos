@@ -37,7 +37,7 @@ public class GE01GradeCalculator
 		String lastName = inputForNames.next();
 
 		// display course categories & their weights.
-		System.out.println("The Course Categories & their Weights are");
+		System.out.println("\nThe Course Categories & their Weights are");
 
 		System.out.println("Class Participation: " + CLASS_PARTICIPATION + "%");
 		System.out.println("Guided Explorations: " + GUIDED_EXPLORATIONS + "%");
