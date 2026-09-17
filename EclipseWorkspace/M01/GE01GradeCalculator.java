@@ -86,6 +86,7 @@ public class GE01GradeCalculator
 		System.out.println("Student: " + firstName + " " + lastName);
 		System.out.println("Your overall course Final Grade is " + finalGrade + "%" + "!");
 
+		// multi-way if/else statement
 		if (finalGrade >= 90)
 		{
 			System.out.println("You got an A! ");
