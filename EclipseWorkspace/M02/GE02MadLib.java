@@ -7,7 +7,8 @@ public class GE02MadLib
 	public static void main(String[] args)
 	{ // beginning of mainMethod
 
-		// declare String variables
+		// declare String variables capitalizing the "S" since the word String is a
+		// Class.
 		String firstName;
 		String lastName;
 		String noun;
@@ -15,11 +16,13 @@ public class GE02MadLib
 		String adjective;
 		String place;
 
-		// construct an object identified as userInput
+		// construct an object identified as userInput.
 		Scanner userInput = new Scanner(System.in);
 
 		// prompt user to enter their first name.
 		System.out.println("Enter your first name: ");
+		// userInput.next() is object & Method that will read in what the user types
+		// from the keyboard & store it in the declared String firstName.
 		firstName = userInput.next();
 		// prompt user to enter their last name.
 		System.out.println("Enter your last name: ");
@@ -36,14 +39,19 @@ public class GE02MadLib
 		// prompt user to enter a place.
 		System.out.println("Enter a place: ");
 		place = userInput.next();
-
-		// print the story using the user inputed String variables.
-		System.out.println(
-				"Once upon a time, " + firstName + " " + lastName + " was eager to experience a " + noun + ".");
-		System.out.println("Everybody was " + verb + " during the " + adjective + " " + place + ".");
-		System.out.println(firstName + " favorite letter is " + favLetter + ".");
+		// store the first letter of the name inputed in the String variable firstName
+		// as a char identified as favLetter.
+		// the Method .charAt(0) returns the character at the first position of what is
+		// stored in the String firstName.
 		char favLetter = firstName.charAt(0);
 
-	} // end of mainMethod
+		// print a story concatenating(joining together) all the user inputed String &
+		// char variables.
+		System.out.println("Once upon a time, " + firstName + " " + lastName + " was eager to experience a " + noun
+				+ ". " + "Everybody was " + verb + " during the " + adjective + " " + place + ". " + firstName
+				+ " favorite letter is " + favLetter + ".");
 
+		// close Scanner Class
+		userInput.close();
+	} // end of mainMethod
 } // end of Class
