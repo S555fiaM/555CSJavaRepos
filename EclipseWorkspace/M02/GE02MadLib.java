@@ -49,7 +49,7 @@ public class GE02MadLib
 		// char variables.
 		System.out.println("Once upon a time, " + firstName + " " + lastName + " was eager to experience a " + noun
 				+ ". " + "Everybody was " + verb + " during the " + adjective + " " + place + ". " + firstName
-				+ " favorite letter is " + favLetter + ".");
+				+ "'s favorite letter is " + favLetter + ".");
 
 		// close Scanner Class
 		userInput.close();
