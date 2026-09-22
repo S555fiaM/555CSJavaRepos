@@ -24,9 +24,10 @@ public class GE02ConcertTicket
 		char userSection = userInput.next().charAt(0);
 		// use Character Class method to convert the char inputed to upper-case if they
 		// didn't capitalize it.
+		char userSectionCap = Character.toUpperCase(userSection);
 
 		// use switch statement to test if userSection is valid or invalid.
-		switch (userSection)
+		switch (userSectionCap)
 		{ // beginning of switch
 		case 'F':
 			System.out.println("You entered F: for Front Section.");
@@ -46,26 +47,35 @@ public class GE02ConcertTicket
 
 		// prompt user to enter a row #
 		System.out.println("\nEnter your desired row number.\n" + "1-15: $450\n" + "16-30: $300\n" + "31-60: $200");
+		// declare int variable to store the user inputed row.
 		int userRow = userInput.nextInt();
 
+		// D,I,A variable to store ticketPrice for multi-way if-else statement.
 		int ticketPrice = 0;
 
 		if (userRow >= 1 && userRow <= 15)
-		{
+		{ // beginning of if
 			ticketPrice = 450;
-		} else if (userRow >= 16 && userRow <= 30)
-		{
+		} // end of if
+		else if (userRow >= 16 && userRow <= 30)
+		{ // beginning of 1st condition else/if
 			ticketPrice = 300;
 
-		} else if (userRow >= 31 && userRow <= 60)
-		{
+		} // end of else/if
+		else if (userRow >= 31 && userRow <= 60)
+		{ // beginning of 2nd condition else/if
 			ticketPrice = 200;
-		} else
-		{
+		} // end of else/if
+		else
+		{ // beginning of else
 			System.out.println("You entered an invalid row section, Program ending.");
-		}
+		} // end of else
 
-		System.out.println("Your ticket is: " + userSection + ", Row #" + userRow + ", $" + ticketPrice);
+		// display the users concert ticket using stored variables.
+		System.out.println("Your ticket is: " + userSectionCap + ", Row #" + userRow + ", $" + ticketPrice);
+
+		// close Scanner class
+		userInput.close();
 
 	} // end of mainMethod
 } // end of Class
