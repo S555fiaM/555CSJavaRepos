@@ -25,7 +25,8 @@ public class L11NestedLoopsnConditions
 			System.out.println("You entered the username correctly.");
 
 			if (inputtedPassW.equals(password))
-			{ // beginning of nested if, if inputed password equals actual password variable
+			{ // beginning of nested if, if the username is correct & the inputed password
+				// equals actual password variable
 				System.out.println("You entered the password correctly.");
 			} // end of nested if
 
