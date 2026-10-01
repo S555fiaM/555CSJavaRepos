@@ -5,16 +5,12 @@
 /**
  * 
  */
+
 public class L10ValidateNum
-{
-
-	/**
-	 * @param args
-	 */
+{ // beginning of Class
 	public static void main(String[] args)
-	{
-		// TODO Auto-generated method stub
+	{ // beginning of mainMethod
 
-	}
+	} // end of mainMethod
 
-}
+} // end of Class
