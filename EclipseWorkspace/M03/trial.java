@@ -23,12 +23,12 @@ public class trial
 
 		// display results of userInput variables & Method
 		System.out.println("The " + base + " raised to the power of " + exponent + " is " + result + ".");
-	}
+	} // end of mainMethod
 
 	// Method getExponent will use the user inputed variable to perform the Method &
 	// return an int variable
 	public static int getExponent(Scanner userInput)
-	{
+	{ // beginning of GetExponent Method
 		// initialize exponent variable
 		int exponent;
 
@@ -53,17 +53,24 @@ public class trial
 		System.out.println("The exponent is " + exponent + ".");
 		// this statement returns exponent variable to the mainMethod
 		return exponent;
-	}
+	} // end of getExponent Method
 
+	// Method calculateBaseToExp will use the exponent & base variables in main to
+	// perform calculation.
+	// will return a double variable
 	public static double calculateBaseToExp(double base, int exponent)
-	{
+	{ // beginning of calculateBaseToExp Method
+		// D,I,A to 1 for the multiplication statement
 		double result = 1;
 
+		// initialize loop with control variable c against exponent
 		for (int i = 1; i <= exponent; i++)
 		{
+			// each time the loop iterates: base & result will be * & added to result
+			// variable
 			result = result * base;
 		}
-
+		// returns result variable to mainMethod
 		return result;
-	}
-}
+	} // end of calculateBaseToExp Method
+} // end of Class
