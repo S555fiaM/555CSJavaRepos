@@ -74,7 +74,7 @@ public class L10LoopsPractice
 
 		for (int i = 0; i <= 3; i++)
 		{
-			System.out.println("This is iteration " + i + " of the for-loop");
+			System.out.println("This is iteration " + i + " of the " + "for-loop");
 		}
 
 		// close Scanner Class
