@@ -29,6 +29,8 @@ public class L10LoopsPractice
 		// until they answer correctly then this statement will display
 		System.out.println("You got it!");
 
+		// 2ND WHILE LOOP EX
+
 		// prompt user to enter a number to be stored in numStudent
 		System.out.println("Enter number of students in class:");
 		int numStudent = userInput.nextInt();
@@ -47,6 +49,32 @@ public class L10LoopsPractice
 			// condition will become false.
 			System.out.println("Processing student" + studentCount);
 			studentCount++;
+		}
+
+		// DO WHILE EX
+		// declare int variable data w no value in memory yet
+		int data;
+		// D,I,A int variable sum to 0
+		int sum = 0;
+
+		// do the statements inside while data variable is NOT 0
+		do
+		{
+			// prompt user to enter an int for the uninitialized
+			// data variable
+			System.out.print("Enter an integer (the input ends if it is 0): ");
+			data = userInput.nextInt();
+			// wtv is inside of data variable will be added into
+			// sum as the loop iterates
+			sum += data;
+			// this loop will iterate while data is NOT 0
+		} while (data != 0);
+
+		// FOR LOOP EX
+
+		for (int i = 0; i <= 3; i++)
+		{
+			System.out.println("This is iteration " + i + " of the for-loop");
 		}
 
 		// close Scanner Class
