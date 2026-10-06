@@ -1,3 +1,12 @@
+
+/*
+ *  Name: Sophia Marquez
+ *  Class: CS1050-003 T/TH
+ *  Description: Guided Exploration 03
+ *  Program uses a Method that retrieves the 
+ *  user inputed exponent to be raised to the user inputed base.
+ *  Using another Method that does the calculation of base^exponent.
+ */
 import java.util.Scanner;
 
 //import Scanner Class
@@ -21,6 +30,8 @@ public class L10ValidateNum
 
 		// display results of userInput variables & Method
 		System.out.println("The " + base + " raised to the power of " + exponent + " is " + result + ".");
+		// close Scanner
+		userInput.close();
 	} // end of mainMethod
 
 	// Method getExponent will use the user inputed variable to perform the Method &
