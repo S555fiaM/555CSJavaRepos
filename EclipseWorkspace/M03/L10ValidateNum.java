@@ -73,8 +73,8 @@ public class L10ValidateNum
 		// D,I,A to 1 for the multiplication statement
 		double result = 1;
 
-		// initialize loop with control variable c against exponent
-		for (int i = 1; i <= exponent; i++)
+		// initialize loop with control variable count against exponent
+		for (int count = 1; count <= exponent; count++)
 		{
 			// each time the loop iterates: base & result will be * & added to result
 			// variable

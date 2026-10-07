@@ -1,22 +1,14 @@
-//import Scanner Class
-
 import java.util.Scanner;
 
+//import Scanner Class
 /**
- * 
- */
-/**
- * 
+ * Name: Sophia Marquez Class: CS1050-003 T/TH Description: Guided Exploration
+ * 03 Program will collect user inputed animal information in order to calculate
+ * each animals weekly food amount & place each animal into a size category by
+ * their weight.
  */
 public class GE03AnimalRescue
 { // beginning of Class
-
-	/**
-	 * @param args
-	 */
-	/**
-	 * @param args
-	 */
 	public static void main(String[] args)
 	{ // beginning of main
 		// display summary of what the program will do to console
@@ -50,7 +42,7 @@ public class GE03AnimalRescue
 		{// beginning outer while loop
 
 			// prompt user to enter data for 1st animal & will iterate until (boolean
-			// expression) becomes false
+			// expression) becomes false.
 			System.out.println("Enter data for animal " + animalIndexNum + ":");
 			// prompt user to enter name to be stored as String
 			System.out.println("Enter animal name with no spaces:");
@@ -58,9 +50,11 @@ public class GE03AnimalRescue
 
 			// D,I,A weight var to initialize the 1st while loop
 			double weight = 0;
-			// declare outside 1st nesteed while loop in order to use variable again in the
-			// 2nd nested while loop
+			// declare outside nested while loop in order to use variable inside the outer
+			// while loop
+			// 2nd nested while loop.
 			String category = "";
+
 			// while weight is 0
 			while (weight == 0)
 			{ // beginning of 1st nested while loop
@@ -83,6 +77,7 @@ public class GE03AnimalRescue
 			// D,I,A foodAmount var to initialize the 2nd while loop
 			double foodAmount = 0;
 			// while foodAmount is 0
+
 			while (foodAmount == 0)
 			{ // beginning of 2nd nested while loop
 				// this statement will print so user can input food amount
@@ -97,10 +92,11 @@ public class GE03AnimalRescue
 
 			} // end of 2nd nested while loop
 				// call in calculateWeeklyFoodAmount Method inside outer while loop to display
-				// in console by the loop iterates to the next animal
+				// to the console
 			double result = calculateWeeklyFoodAmount(foodAmount);
 			System.out.println("The Weekly food amount for animal " + animalIndexNum + ": " + result + " cups\n");
-
+			// call in collectSummaryData Method in order to display summary of animal
+			// before the outer loop iterates to the next animal
 			String summary = collectSummaryData(animalName, weight, category, foodAmount, result);
 			System.out.println(summary);
 			// will iterate to the next animal depending on number of animals user inputed
@@ -130,7 +126,6 @@ public class GE03AnimalRescue
 	 * @param weight
 	 * @return It will return a String data type from the multi-way if-else
 	 *         statement
-	 *
 	 */// Method will categorize the user inputed weight variable into the statement
 		// inside the (rational op boolean expressions)
 	public static String animalWeightCategory(double weight)
@@ -151,11 +146,21 @@ public class GE03AnimalRescue
 
 	}// end of animalWeightCatgory Method
 
+	/**
+	 * @param animalName
+	 * @param weight
+	 * @param category
+	 * @param foodAmount
+	 * @param result
+	 * @return It will return a String data type storing the summary of each animal.
+	 *         Method will use user inputed variables & Method calculated variables
+	 *         in order to create a summary that is a string for each animal.
+	 */
 	public static String collectSummaryData(String animalName, double weight, String category, double foodAmount,
 			double result)
-	{
+	{// beginning of collectSummaryData Method
 		return "Animal Name: " + animalName + "\n" + "Weight: " + weight + " lbs\n" + "Weight Category: " + category
 				+ "\n" + "Daily Food Amount: " + foodAmount + " cups\n" + "Weekly Food Amount: " + result + " cups\n";
-	}
+	}// end of collectSummaryData Method
 
 }// end of Class
