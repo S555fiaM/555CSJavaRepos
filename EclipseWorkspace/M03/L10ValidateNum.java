@@ -71,7 +71,7 @@ public class L10ValidateNum
 	public static double calculateBaseToExp(double base, int exponent)
 	{ // beginning of calculateBaseToExp Method
 		// D,I,A to 1 for the multiplication statement
-		double result = 1;
+		double result = 1.0;
 
 		// initialize loop with control variable count against exponent
 		for (int count = 1; count <= exponent; count++)
