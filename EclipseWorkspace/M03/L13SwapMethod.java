@@ -4,9 +4,10 @@ public class L13SwapMethod
 {// beginning of Class
 
 	public static void main(String[] args)
-	{
-
-		System.out.println("Part 1: swap numbers and pass primitive datatype");
+	{// beginning of main
+		// code begins running in main where num1 & num2 are D,I,A in main's memory
+		// stack(which is stack 1)
+		System.out.println("Part 1: swap numbers & pass primitive datatype");
 
 		int num1 = 7;
 		int num2 = 82;
@@ -16,6 +17,7 @@ public class L13SwapMethod
 		System.out.println("num2 = " + num2);
 		System.out.println("In main calling swap\n");
 
+		// swap Method is called inside main
 		swap(num1, num2);
 
 		System.out.println("\n---In main method after calling swap");
@@ -36,7 +38,7 @@ public class L13SwapMethod
 
 		keyboardInput.close();
 
-	} // main
+	}// end of main
 
 	/*
 	 * Swaps two numbers so the first number is stored in the second number variable
@@ -61,7 +63,7 @@ public class L13SwapMethod
 		System.out.println("num1 = " + num1);
 		System.out.println("num2 = " + num2);
 		System.out.println("*** End swap method ***");
-	} // swap
+	} // end of swap
 
 	/*
 	 * Repeats prompting for integer number until number is positive Assumes only

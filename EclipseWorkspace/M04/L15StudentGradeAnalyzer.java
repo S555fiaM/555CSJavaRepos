@@ -29,7 +29,6 @@ public class L15StudentGradeAnalyzer
 		} // end of for
 
 		// create an array to store final grades of each student
-		double[] finalGrades = new userInput.nextDouble();
 
 		userInput.close();
 	} // end of mainMethod
