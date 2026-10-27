@@ -103,6 +103,9 @@ public class GE03AnimalRescue
 			animalIndexNum++;
 		} // end of outer while loop
 
+		// close Scanner
+		userInput.close();
+
 	} // end of main
 
 	/**
@@ -132,18 +135,18 @@ public class GE03AnimalRescue
 	{ // beginning of animalWeightCatgory Method
 		if (weight < 20)
 		{
-			return ("Small");
+			String smallCategory = "Small";
 		} else if (weight >= 20 && weight < 50)
 		{
-			return ("Medium");
+			String medCategory = ("Medium");
 		} else if (weight >= 50 && weight < 100)
 		{
-			return ("Large");
+			String largeCategory = ("Large");
 		} else
 		{
-			return ("Extra Large");
+			String xLargeCategory = ("Extra Large");
 		}
-
+		return ("");
 	}// end of animalWeightCatgory Method
 
 	/**
