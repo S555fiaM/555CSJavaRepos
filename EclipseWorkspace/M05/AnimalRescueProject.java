@@ -3,9 +3,15 @@ public class AnimalRescueProject
 {// start of Class
 	public static void main(String[] args)
 	{// start of main
+		// call programSummary Method to main
 		programSummary();
 	}// end of main
 
+	/**
+	 * @param no variables passed into Methods parameter since it is returning
+	 *           nothing(void)
+	 * @return Method is void, not returning anything
+	 **/
 	public static void programSummary()
 	{// display summary of what the program will do to console
 		System.out.println("**************************************");
