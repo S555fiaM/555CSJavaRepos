@@ -1,5 +1,14 @@
+
+/*
+ *  Name: Sophia Marquez
+ *  Class: CS1050-003 T/TH
+ *  Description: Project Iteration 01(Animal Rescue)     
+ *  The program will serve employees at an animal rescue center, to input data of each animal & use the information to calculate each animal's weekly food amount,
+determine each animal's weight category, calculate the average daily food amount, identify animals that eat at or above the average daily food amount, & calculate the total amount of food needed for 1 week.
+ */
 import java.util.Scanner;
 
+//import Scanner Class
 public class AnimalRescueProject
 {// start of Class
 	public static void main(String[] args)
@@ -10,10 +19,14 @@ public class AnimalRescueProject
 		Scanner userInput = new Scanner(System.in);
 		// declare int variable to store inputed # of animals
 		int numAnimals = 0;
+		// call validAnimals Method to change/validate the # inside numAnimals currently
+		// stored in main
 		numAnimals = validAnimals(userInput, numAnimals);
 	}// end of main
 
 	/**
+	 * Methods purpose is to display the summary of the programs overview.
+	 * 
 	 * @param no variables passed into Methods parameter since it is returning
 	 *           nothing(void)
 	 * @return Method is void, not returning anything
@@ -40,12 +53,22 @@ public class AnimalRescueProject
 		System.out.println("Identify animals that eat at or above the average daily food amount.\n");
 	}// end of programSummary Method
 
+	/**
+	 * Methods purpose is to validate the # of animals inputed by user is greater
+	 * than 0, return it to main & have it stored there.
+	 * 
+	 * @param currentUserInput
+	 * @param currentNumAnimals
+	 * @return Method will return an int value inputed by user, which will be stored
+	 *         in numAnimals in main
+	 */
 	public static int validAnimals(Scanner currentUserInput, int currentNumAnimals)
 	{// start of validAnimals Method
 		while (currentNumAnimals == 0)
 		{// start of while loop
 			System.out.println("Enter number of animals at the rescue:");
-			// remove int since Java thinks you are re-declaring when you are re-assigning
+			// remove "int" since Java thinks you are re-declaring when you are re-assigning
+			// assign currentNumAnimals to wtv user inputs
 			currentNumAnimals = currentUserInput.nextInt();
 			if (currentNumAnimals <= 0)
 			{// start of if # of animals is less than 0 statement
