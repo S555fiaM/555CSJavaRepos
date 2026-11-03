@@ -27,7 +27,15 @@ public class AnimalRescueProject
 		numAnimals = validAnimals(userInput, numAnimals);
 		// D,I,A namedAnimals array w the size of the user inputed # of animals value
 		String[] namedAnimals = new String[numAnimals];
+		// call namingAnimals Method to store Strings inside each "null" element in
+		// []namedAnimals
 		namingAnimals(userInput, namedAnimals, numAnimals);
+		// D,I,A weights array w its element size of the user inputed # of animals value
+		Double[] weights = new Double[numAnimals];
+		// D,I,A dailyFood array w its element size of the user inputed # of animals
+		// value
+		Double[] dailyFood = new Double[numAnimals];
+		getAnimalInfo(userInput, namedAnimals, numAnimals, weights, dailyFood);
 	}// end of main
 
 	/**
@@ -87,18 +95,44 @@ public class AnimalRescueProject
 	}// end of validAnimals Method
 
 	/**
+	 * Methods purpose is to store a String(animals name) inside each empty/"null"
+	 * element in the []namedAnimals
+	 * 
 	 * @param currentUserInput2
 	 * @param currentNamedAnimals
 	 * @param currentNumAnimals2
+	 * @return Method is void, nothing is being returned since any update to the
+	 *         []namedAnimals inside the Method will also update that memory
+	 *         location on the heap.
 	 */
-	public static void namingAnimals(Scanner userInput, String[] namedAnimals, int numAnimals)
-	{
-
-		for (int index = 0; index < numAnimals; index++)
-		{
+	public static void namingAnimals(Scanner currentUserInput2, String[] currentNamedAnimals, int currentNumAnimals2)
+	{// start of namingAnimals Method
+		for (int index = 0; index < currentNumAnimals2; index++)
+		{// start of for loop
 			System.out.println("Enter the names of each animal at the rescue:");
-			namedAnimals[index] = userInput.next();
-		}
-	}
+			// prompt user to enter the names of each animal
+			currentNamedAnimals[index] = currentUserInput2.next();
+			// user inputs a String for every element of []namedAnimals during each
+			// iteration
+		} // end of for loop
+	}// end of namingAnimals Method
 
+	public static void getAnimalInfo(Scanner userInput, String[] namedAnimals, int numAnimals, Double[] weights,
+			Double[] dailyFood)
+	{// start of getAnimalInfo Method
+		for (int index = 0; index < numAnimals; index++)
+		{// start of for loop
+			if (weights[index] == 0 && dailyFood[index] == 0)
+			{
+				System.out.println("Enter the weight in lbs for " + namedAnimals + ".");
+				weights[index] = userInput.nextDouble();
+				System.out.println("Enter the daily food in cups for " + namedAnimals + ".");
+				dailyFood[index] = userInput.nextDouble();
+			} // end of if statement
+			else if (weights[index] <= 0 && dailyFood[index] <= 0)
+			{
+				System.out.println("Error, Animals weight & daily food must be greater than 0.");
+			} // end of else-if statement
+		} // end of for loop
+	}// end of getAnimalInfo Method
 }// end of Class
