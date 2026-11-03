@@ -11,17 +11,23 @@ import java.util.Scanner;
 //import Scanner Class
 public class AnimalRescueProject
 {// start of Class
+	/**
+	 * @param args
+	 */
 	public static void main(String[] args)
 	{// start of main
 		// call programSummary Method to main
 		programSummary();
-		// construct an object identified as userInput.
+		// construct an object identified as userInput
 		Scanner userInput = new Scanner(System.in);
 		// declare int variable to store inputed # of animals
 		int numAnimals = 0;
 		// call validAnimals Method to change/validate the # inside numAnimals currently
 		// stored in main
 		numAnimals = validAnimals(userInput, numAnimals);
+		// D,I,A namedAnimals array w the size of the user inputed # of animals value
+		String[] namedAnimals = new String[numAnimals];
+		namingAnimals(userInput, namedAnimals, numAnimals);
 	}// end of main
 
 	/**
@@ -77,6 +83,22 @@ public class AnimalRescueProject
 		} // end of while loop
 
 		return currentNumAnimals;
+		// return value stored in currentNumAnimals back to main.
 	}// end of validAnimals Method
+
+	/**
+	 * @param currentUserInput2
+	 * @param currentNamedAnimals
+	 * @param currentNumAnimals2
+	 */
+	public static void namingAnimals(Scanner userInput, String[] namedAnimals, int numAnimals)
+	{
+
+		for (int index = 0; index < numAnimals; index++)
+		{
+			System.out.println("Enter the names of each animal at the rescue:");
+			namedAnimals[index] = userInput.next();
+		}
+	}
 
 }// end of Class
