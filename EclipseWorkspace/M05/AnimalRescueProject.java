@@ -346,7 +346,7 @@ public class AnimalRescueProject
 	public static void displayRescueAnalysisSummary(int currentNumAnimals9, double currentAllWklyFood2)
 	{// start of displayRescueAnalysisSummary Method
 		System.out.println("========== Rescue Analysis Summary ==========\n" + "Number of Animals: "
-				+ currentNumAnimals9 + "\n" + "Total Weekly Food Required: " + currentAllWklyFood2 + " cups\n");
+				+ currentNumAnimals9 + "\n" + "Total Weekly Food Required: " + currentAllWklyFood2 + " cups");
 	}// end of displayRescueAnalysisSummary Method
 
 	/**
