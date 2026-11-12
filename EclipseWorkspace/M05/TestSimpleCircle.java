@@ -58,8 +58,7 @@ class SimpleCircle
 
 }// end of private Class SimpleCircle
 
-	public static double releaseRadiusVar(double radius)
-	{
+public static double releaseRadiusVar(double radius)
+{
 
-	}
 }

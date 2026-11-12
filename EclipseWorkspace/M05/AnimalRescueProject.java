@@ -68,6 +68,7 @@ public class AnimalRescueProject
 		displayRescueAnalysisSummary(numAnimals, allWklyFood);
 		// call in displayAnimalsAboveAvg Method
 		displayAnimalsAboveAvg(numAnimals, dailyFood, avgDF, namedAnimals);
+		userInput.close();
 	}// end of main
 
 	/**
@@ -303,20 +304,6 @@ public class AnimalRescueProject
 	 * @param sumDF
 	 * @param avgDF
 	 * @return Method is returning a double variable back to main
-	 */
-	/**
-	 * @param currentNumAnimals8
-	 * @param currentDailyFood4
-	 * @param currentSumDF
-	 * @param currentAvgDF
-	 * @return
-	 */
-	/**
-	 * @param currentNumAnimals8
-	 * @param currentDailyFood4
-	 * @param currentSumDF
-	 * @param currentAvgDF
-	 * @return
 	 */
 	public static double calculateAvgDailyFood(int currentNumAnimals8, double[] currentDailyFood4, double currentSumDF,
 			double currentAvgDF)

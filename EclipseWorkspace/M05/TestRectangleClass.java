@@ -1,20 +1,20 @@
-/**
- * 
- */
 
-/**
- * 
- */
 public class TestRectangleClass
-{
+{// start of public Class
 
-	/**
-	 * @param args
-	 */
 	public static void main(String[] args)
-	{
-		// TODO Auto-generated method stub
+	{// start of main
 
-	}
+	}// end of main
 
-}
+}// end of public class
+
+class Rectangle
+{// start of private class Rectangle
+
+	double length;
+//instance var
+	double width;
+//instance var
+
+}// end of private class
