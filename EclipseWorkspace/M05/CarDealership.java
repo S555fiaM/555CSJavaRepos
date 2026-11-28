@@ -83,8 +83,6 @@ class Dealership
 		this.currentNumOfCars = currentNumOfCars;
 	}
 
-	Dealership()
-
 	String getDealershipName()
 //Method for accessing(getter) the name String
 	{
