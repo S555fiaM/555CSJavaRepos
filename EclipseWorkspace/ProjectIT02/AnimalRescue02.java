@@ -36,6 +36,18 @@ public class AnimalRescue02
 /**
  * 
  */
+/**
+ * 
+ */
+/**
+ * 
+ */
+/**
+ * 
+ */
+/**
+ * 
+ */
 class Animals
 {// start of Animals Class
 //declare instance variables(attributes) of an Animal
@@ -77,16 +89,38 @@ class Animals
 	 * @return double wklyFoodAmount Methods purpose is to calculate each animals
 	 *         weekly food amount using the dailyFoodAmount instance var
 	 */
-	public double calculateWklyFood(double dailyFoodAmount)
+	public double calculateWklyFood(double dailyFoodAmount1)
 	{// start of Method
-		double wklyFoodAmount = dailyFoodAmount * 7;
+		double wklyFoodAmount = dailyFoodAmount1 * 7;
 		return wklyFoodAmount;
-	}// end of Method
+	}// end of calculateWklyFood Method
 
-	public String weightCategory()
-	{
+	/**
+	 * @param weight1
+	 * @return String weightCategory Methods purpose is to categorize an animals
+	 *         weight into a category
+	 */
+	public String weightCategory(double weight1)
+	{// start of Method
+		String weightCategory;
+		// declare String weightCategory for multi-way if/else
 
-	}
+		if (weight1 < 20)
+		{
+			weightCategory = "Small";
+		} else if (weight1 >= 20 && weight1 < 50)
+		{
+			weightCategory = "Medium";
+		} else if (weight1 >= 50 && weight1 < 100)
+		{
+			weightCategory = "Large";
+		} else
+		{
+			weightCategory = "Extra Large";
+		}
+
+		return weightCategory;
+	}// end of weightCategory Method
 
 	public void displayAnimalAnalysis()
 	{
