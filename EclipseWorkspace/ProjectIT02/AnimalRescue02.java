@@ -30,6 +30,12 @@ public class AnimalRescue02
 	}
 }// end of public Class
 
+/**
+ * 
+ */
+/**
+ * 
+ */
 class Animals
 {// start of Animals Class
 //declare instance variables(attributes) of an Animal
@@ -66,10 +72,16 @@ class Animals
 		return dailyFoodAmount;
 	}
 
-	public double calculateWklyFood()
-	{
-
-	}
+	/**
+	 * @param dailyFoodAmount
+	 * @return double wklyFoodAmount Methods purpose is to calculate each animals
+	 *         weekly food amount using the dailyFoodAmount instance var
+	 */
+	public double calculateWklyFood(double dailyFoodAmount)
+	{// start of Method
+		double wklyFoodAmount = dailyFoodAmount * 7;
+		return wklyFoodAmount;
+	}// end of Method
 
 	public String weightCategory()
 	{
