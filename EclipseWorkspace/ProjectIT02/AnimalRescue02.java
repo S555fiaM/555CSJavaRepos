@@ -3,9 +3,6 @@
  * Class: CS1050 T/TH
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
-/**
- * 
- */
 public class AnimalRescue02
 {// start of public Class
 	public static void main(String[] args)
@@ -85,18 +82,23 @@ class Animals
 	}
 }// end of Animals Class
 
+/**
+ * 
+ */
 class RescueCenter
 {// start of RescueCenter Class
 //declare instance variables(attributes) of a RescueCenter
 	private String rescueName;
 	private Animals animal[];
 	private int animalCount;
+	private int maxNumAnimals;
 
-	RescueCenter(String rescueName, int animalCount)
+	RescueCenter(String rescueName, int maxNumAnimals)
 	{// constructor for instance variables
 		this.rescueName = rescueName;
 		this.animalCount = animalCount;
-		animal = new Animals[animalCount];
+		this.maxNumAnimals = maxNumAnimals;
+		animal = new Animals[maxNumAnimals];
 	}
 
 	String getRescueName()
@@ -109,10 +111,26 @@ class RescueCenter
 		return animalCount;
 	}
 
-	public void addAnimal()
+	/**
+	 * @param animal1
+	 * @param animalCount1 Method will store an object in animal Array by the
+	 *                     incrementing of animalCount value index
+	 */
+	public void addAnimal(Animals animal1, int animalCount1)
 	{
-
-	}
+		if (animalCount1 < animal.length)
+		{// if the value in animalCount is less than the element length of animal Object
+			// Array
+			animal[animalCount1] = animal1;
+			animalCount1++;
+			// will increase the animalCount by 1 each iteration, & store an object in
+			// animal Array dependent on the index value of animalCount
+		} // end of if
+		else
+		{// animalCount can't be greater than animal array length
+			System.out.println("Sofia's Rescue is full. Can't add another animal.");
+		} // so this will display to console
+	}// end of addAnimal Method
 
 	public void displayAnimalResults()
 	{
