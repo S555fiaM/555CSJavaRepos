@@ -30,24 +30,6 @@ public class AnimalRescue02
 	}
 }// end of public Class
 
-/**
- * 
- */
-/**
- * 
- */
-/**
- * 
- */
-/**
- * 
- */
-/**
- * 
- */
-/**
- * 
- */
 class Animals
 {// start of Animals Class
 //declare instance variables(attributes) of an Animal
@@ -85,33 +67,33 @@ class Animals
 	}
 
 	/**
-	 * @param dailyFoodAmount
+	 * @param
 	 * @return double wklyFoodAmount Methods purpose is to calculate each animals
 	 *         weekly food amount using the dailyFoodAmount instance var
 	 */
-	public double calculateWklyFood(double dailyFoodAmount1)
+	public double calculateWklyFood()
 	{// start of Method
-		double wklyFoodAmount = dailyFoodAmount1 * 7;
+		double wklyFoodAmount = dailyFoodAmount * 7;
 		return wklyFoodAmount;
 	}// end of calculateWklyFood Method
 
 	/**
-	 * @param weight1
+	 * @param
 	 * @return String weightCategory Methods purpose is to categorize an animals
 	 *         weight into a category
 	 */
-	public String weightCategory(double weight1)
+	public String weightCategory()
 	{// start of Method
 		String weightCategory;
 		// declare String weightCategory for multi-way if/else
 
-		if (weight1 < 20)
+		if (weight < 20)
 		{
 			weightCategory = "Small";
-		} else if (weight1 >= 20 && weight1 < 50)
+		} else if (weight >= 20 && weight < 50)
 		{
 			weightCategory = "Medium";
-		} else if (weight1 >= 50 && weight1 < 100)
+		} else if (weight >= 50 && weight < 100)
 		{
 			weightCategory = "Large";
 		} else
@@ -122,10 +104,23 @@ class Animals
 		return weightCategory;
 	}// end of weightCategory Method
 
-	public void displayAnimalAnalysis()
-	{
-
-	}
+	/**
+	 * @param rescueName1, maxNumAnimals1, animalCount1
+	 * @return Method is void, only purpose is to display data to the console
+	 */
+	public void displayAnimalAnalysis(String rescueName1, int maxNumAnimals1, int animalCount1)
+	{// start of Method
+		System.out.println("========== " + rescueName1 + " summary ==========");
+		System.out.println("Max number of animals that the rescue holds: " + maxNumAnimals1);
+		System.out.println("Current number of animals at the rescue: " + animalCount1 + "\n");
+		System.out.println("Name: " + name);
+		System.out.println("Species: " + species);
+		System.out.println("Weight: " + weight);
+		System.out.println("Weight category: " + weightCategory());
+		System.out.println("Daily food amount: " + dailyFoodAmount);
+		System.out.println("Weekly food amount: " + calculateWklyFood());
+		System.out.println("\n**************************************\n");
+	}// end of displayAnimalAnalysis Method
 }// end of Animals Class
 
 /**
