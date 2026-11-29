@@ -10,6 +10,9 @@ public class AnimalRescue02
 		// call programOverview Method in main
 		programOverview();
 
+		// finalize test Animal Class
+		Animals animal1 = new Animals("Freya", "Cat", 18.00, 1.90);
+		animal1.displayAnimalAnalysis("Sofia's Rescue", 6, 1);
 	}// end of main
 
 	/**
@@ -123,9 +126,6 @@ class Animals
 	}// end of displayAnimalAnalysis Method
 }// end of Animals Class
 
-/**
- * 
- */
 class RescueCenter
 {// start of RescueCenter Class
 //declare instance variables(attributes) of a RescueCenter
@@ -134,10 +134,11 @@ class RescueCenter
 	private int animalCount;
 	private int maxNumAnimals;
 
-	RescueCenter(String rescueName, int maxNumAnimals)
+	RescueCenter(String rescueName, int animalCount, int maxNumAnimals)
 	{// constructor for instance variables
 		this.rescueName = rescueName;
 		this.animalCount = animalCount;
+		animalCount = 0;
 		this.maxNumAnimals = maxNumAnimals;
 		animal = new Animals[maxNumAnimals];
 	}
@@ -157,19 +158,19 @@ class RescueCenter
 	 * @param animalCount1 Method will store an object in animal Array by the
 	 *                     incrementing of animalCount value index
 	 */
-	public void addAnimal(Animals animal1, int animalCount1)
+	public void addAnimal(Animals animal1)
 	{
-		if (animalCount1 < animal.length)
+		if (animalCount < animal.length)
 		{// if the value in animalCount is less than the element length of animal Object
 			// Array
-			animal[animalCount1] = animal1;
-			animalCount1++;
+			animal[animalCount] = animal1;
+			animalCount++;
 			// will increase the animalCount by 1 each iteration, & store an object in
 			// animal Array dependent on the index value of animalCount
 		} // end of if
 		else
 		{// animalCount can't be greater than animal array length
-			System.out.println("Sofia's Rescue is full. Can't add another animal.");
+			System.out.println(rescueName + " is full. Can't add another animal.");
 		} // so this will display to console
 	}// end of addAnimal Method
 
@@ -180,12 +181,12 @@ class RescueCenter
 
 	public double calculateTotalWklyFood()
 	{
-
+		return 0.0;
 	}
 
 	public double calculateAvgDailyFood()
 	{
-
+		return 0.0;
 	}
 
 	public void displayAnimalsAtOrAboveAvgDF()
