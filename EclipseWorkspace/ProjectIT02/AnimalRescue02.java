@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 /*
@@ -16,14 +17,16 @@ public class AnimalRescue02
 
 		// Test 1: rescue2.txt
 		String fileName = "rescue2.txt";
+		// declares a String var identified as the input text file name
 		try
 		{
-			// declares a String var identified as the input text file name
 			RescueCenter rescue = new RescueCenter("Sofia's Rescue", 6);
 			// construct RescueCenter object identified as rescue
-			System.out.println("\nReading file: " + fileName);
+			System.out.println("Reading file: " + fileName);
 			rescueSetUp(fileName, rescue);
+			// call rescueSetUp Method
 			runAnalysis(rescue);
+			// call runAnalysis Method
 			System.out.println("Ending Analysis for: " + rescue.getRescueName() + ("\n"));
 		} catch (FileNotFoundException exception)
 		{
@@ -37,7 +40,7 @@ public class AnimalRescue02
 		try
 		{
 			RescueCenter rescue = new RescueCenter("The CS Rescue", 4);
-			System.out.println("\nReading file: " + fileName);
+			System.out.println("Reading file: " + fileName);
 			rescueSetUp(fileName, rescue);
 			runAnalysis(rescue);
 			System.out.println("Ending Analysis for: " + rescue.getRescueName() + ("\n"));
@@ -65,7 +68,7 @@ public class AnimalRescue02
 			double weight = fileScanner.nextDouble();
 			double dailyFoodAmount = fileScanner.nextDouble();
 
-			// construct Animal object identifed as animal
+			// construct Animal object identified as animal
 			Animals animal = new Animals(name, species, weight, dailyFoodAmount);
 			rescue.addAnimal(animal);
 		} // end of while loop
@@ -83,6 +86,9 @@ public class AnimalRescue02
 		System.out.printf("Average daily food amount: %.2f cups%n", avgDailyFood);
 		rescue.displayAnimalsAtOrAboveAvgDF();
 		System.out.println("========================================");
+
+		String outFileName = rescue.getRescueName().replace(" ", "") + ".txt";
+		rescue.writeAnimalsToFile(outFileName);
 	}// end of runAnalysis Method
 
 	/**
@@ -225,7 +231,7 @@ class RescueCenter
 	 */
 	public void addAnimal(Animals animal1)
 	{
-		if (animalCount <= animal.length)
+		if (animalCount < animal.length)
 		{// if the value in animalCount is less than the element length of animal Object
 			// Array
 			animal[animalCount] = animal1;
@@ -307,7 +313,6 @@ class RescueCenter
 	{// start of Method
 		double avgDailyFood = calculateAvgDailyFood();
 		// calls calculateAvgDailyFood Method to use returned var
-		System.out.println("Average daily food amount: " + avgDailyFood);
 		System.out.println("Animals at or above the average daily food amount:");
 
 		for (int index = 0; index < animalCount; index++)
@@ -320,9 +325,28 @@ class RescueCenter
 		} // end of for loop
 	}// end of Method
 
-	public void writeAnimalsToFile()
-	{
+	public void writeAnimalsToFile(String outputFileName) throws FileNotFoundException
+	{// start of Method
+		// construct PrintWriter Object identified as outFileName
+		PrintWriter outFileName = new PrintWriter(outputFileName);
 
-	}
+		outFileName.println("========== " + rescueName + " Food Analysis ==========");
+		outFileName.println("Total number of animals at rescue: " + animalCount);
+		outFileName.printf("Total weekly food required: %.2f cups%n", calculateTotalWklyFood());
+		double avgDailyFood = calculateAvgDailyFood();
+		outFileName.printf("Average daily food amount: %.2f cups%n", avgDailyFood);
+		outFileName.println("Animals at or above the average daily food amount:");
+
+		for (int index = 0; index < animalCount; index++)
+		{// start of for loop
+			if (animal[index].getDailyFoodAmount() >= avgDailyFood)
+			{// start of if
+				outFileName.println(animal[index].getName() + ": " + animal[index].getDailyFoodAmount() + " cups");
+			} // end of if
+		} // end of for loop
+
+		outFileName.close();
+		// close outFileName
+	}// end of writeAnimalsToFile Method
 
 }// end of RescueCenter Class

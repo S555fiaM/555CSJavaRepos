@@ -1,0 +1,7 @@
+========== Sofia's Rescue Food Analysis ==========
+Total number of animals at rescue: 4
+Total weekly food required: 36.40 cups
+Average daily food amount: 1.30 cups
+Animals at or above the average daily food amount:
+Luna: 1.5 cups
+Rex: 3.0 cups

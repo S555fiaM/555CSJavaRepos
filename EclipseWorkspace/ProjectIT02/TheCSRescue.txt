@@ -1,0 +1,7 @@
+========== The CS Rescue Food Analysis ==========
+Total number of animals at rescue: 4
+Total weekly food required: 45.50 cups
+Average daily food amount: 1.63 cups
+Animals at or above the average daily food amount:
+Freya: 1.9 cups
+Calista: 3.0 cups
