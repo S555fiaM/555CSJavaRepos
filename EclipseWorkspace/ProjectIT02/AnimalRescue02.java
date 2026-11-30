@@ -21,6 +21,8 @@ public class AnimalRescue02
 
 		rescue.displayRescueCenterAnimalSummary();
 
+		System.out.println("Avg daily food: " + rescue.calculateAvgDailyFood());
+
 	}// end of main
 
 	/**
@@ -163,7 +165,7 @@ class RescueCenter
 	 */
 	public void addAnimal(Animals animal1)
 	{
-		if (animalCount < animal.length)
+		if (animalCount <= animal.length)
 		{// if the value in animalCount is less than the element length of animal Object
 			// Array
 			animal[animalCount] = animal1;
@@ -225,7 +227,7 @@ class RescueCenter
 		// declare var to store the sum added during for loop
 		double avgDailyFood = 0.0;
 		// declare var to store the calculated value
-		for (int index = 0; index <= animalCount; index++)
+		for (int index = 0; index < animalCount; index++)
 		{
 			dailyFoodSum += animal[index].getDailyFoodAmount();
 			// each animals dailyFood will be added to the sum as the for loop increments
