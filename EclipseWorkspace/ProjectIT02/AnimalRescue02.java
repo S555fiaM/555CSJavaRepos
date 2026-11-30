@@ -80,7 +80,7 @@ class Animals
 	/**
 	 * @param
 	 * @return double wklyFoodAmount Methods purpose is to calculate each animals
-	 *         weekly food amount using the dailyFoodAmount instance var
+	 *         weekly food amount using the dailyFoodAmount instance var.
 	 */
 	public double calculateWklyFood()
 	{// start of Method
@@ -91,7 +91,7 @@ class Animals
 	/**
 	 * @param
 	 * @return String weightCategory Methods purpose is to categorize an animals
-	 *         weight into a category
+	 *         weight into a category.
 	 */
 	public String weightCategory()
 	{// start of Method
@@ -117,7 +117,7 @@ class Animals
 
 	/**
 	 * @return Method is void, only purpose is to display data to the console by
-	 *         accumulating data from the Animal Class var
+	 *         accumulating data from the Animal Class var.
 	 */
 	public void accumlateAnimalClassAnalysis()
 	{// start of Method
@@ -159,7 +159,7 @@ class RescueCenter
 
 	/**
 	 * @param animal1 Method will store an object in animal Array by the
-	 *                incrementing of animalCount value index
+	 *                incrementing of animalCount value index.
 	 */
 	public void addAnimal(Animals animal1)
 	{
@@ -181,7 +181,7 @@ class RescueCenter
 	 * @return Method is void, only purpose is to display the instance vars apart of
 	 *         the RescueCenter Class & all of the data in the
 	 *         accumlateAnimalClassAnalysis Method from the Animals Class by the for
-	 *         loop incrementing through each animal Object Array
+	 *         loop incrementing through each animal Object Array.
 	 */
 	public void displayRescueCenterAnimalSummary()
 	{
@@ -200,26 +200,42 @@ class RescueCenter
 	/**
 	 * @param
 	 * @return double totalWklyFood Method calculates each animal objects' weekly
-	 *         food amount
+	 *         food amount.
 	 */
 	public double calculateTotalWklyFood()
 	{// start of Method
 		double totalWklyFood = 0.0;
-		// declare var to store calculate value
+		// declare var to store the calculated value
 		for (int index = 0; index <= animalCount; index++)
 		{// will loop through each stored animal Object til the last one
 			totalWklyFood += animal[index].calculateWklyFood();
 			// uses Animal Class method to add each animal Objects' weekly food amount into
 			// the var
 		} // end of for loop
-
 		return totalWklyFood;
 	}// end of calculateTotalWklyFood Method
 
+	/**
+	 * @return double avgDailyFood Methods purpose is to calculate the average daily
+	 *         food amount of all animals at the rescue.
+	 */
 	public double calculateAvgDailyFood()
-	{
-		return 0.0;
-	}
+	{// start of Method
+		double dailyFoodSum = 0.0;
+		// declare var to store the sum added during for loop
+		double avgDailyFood = 0.0;
+		// declare var to store the calculated value
+		for (int index = 0; index <= animalCount; index++)
+		{
+			dailyFoodSum += animal[index].getDailyFoodAmount();
+			// each animals dailyFood will be added to the sum as the for loop increments
+			// through each animal object array
+		} // end of for loop
+		avgDailyFood = dailyFoodSum / animalCount;
+		// avgDailyFood will store the added up sum divided by the # of animals at the
+		// rescue
+		return avgDailyFood;
+	}// end of calculateAvgDailyFood Method
 
 	public void displayAnimalsAtOrAboveAvgDF()
 	{
