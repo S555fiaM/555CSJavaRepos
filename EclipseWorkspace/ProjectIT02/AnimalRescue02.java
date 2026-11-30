@@ -1,3 +1,7 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 /*
  * Name: Sophia Marquez
  * Class: CS1050 T/TH
@@ -10,20 +14,38 @@ public class AnimalRescue02
 		// call programOverview Method in main
 		programOverview();
 
-		RescueCenter rescue = new RescueCenter("Sofia's Rescue", 3, 6);
-		Animals animal1 = new Animals("Luna", "Dog", 20.0, 1.50);
-		Animals animal2 = new Animals("Pip", "Bird", 0.8, 0.10);
-		Animals animal3 = new Animals("Rex", "Dog", 100.0, 3.00);
-
-		rescue.addAnimal(animal1);
-		rescue.addAnimal(animal2);
-		rescue.addAnimal(animal3);
-
-		rescue.displayRescueCenterAnimalSummary();
-
-		System.out.println("Avg daily food: " + rescue.calculateAvgDailyFood());
-
+		// Test 1: rescue2.txt
+		String fileName = "rescue2.txt";
+		// declares a String var identified as the input text file name
+		RescueCenter rescue = new RescueCenter("Sofia's Rescue", 6);
+		// construct RescueCenter object identified as rescue
+		rescueSetUp(fileName, rescue);
 	}// end of main
+
+	/**
+	 * @param String fileName, RescueCenter rescue
+	 * @Return void Methods purpose is to read in info from a file, constructs
+	 *         Animal Objects & stores them in animal Array by the addAnimal Method
+	 */
+	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
+	{// start of Method
+		File inputFile = new File(fileName);
+		Scanner fileScanner = new Scanner(inputFile);
+
+		while (fileScanner.hasNext())
+		{// start of while loop
+			String name = fileScanner.next();
+			String species = fileScanner.next();
+			double weight = fileScanner.nextDouble();
+			double dailyFoodAmount = fileScanner.nextDouble();
+
+			// construct Animal object identifed as animal
+			Animals animal = new Animals(name, species, weight, dailyFoodAmount);
+			rescue.addAnimal(animal);
+		} // end of while loop
+		fileScanner.close();
+		// close fileScanner
+	}// end of rescueSetUp Method
 
 	/**
 	 * Methods purpose is to display the programs overview.
@@ -141,7 +163,7 @@ class RescueCenter
 	private int animalCount;
 	private int maxNumAnimals;
 
-	RescueCenter(String rescueName, int animalCount, int maxNumAnimals)
+	RescueCenter(String rescueName, int maxNumAnimals)
 	{// constructor for instance variables
 		this.rescueName = rescueName;
 		this.animalCount = 0;
