@@ -10,9 +10,17 @@ public class AnimalRescue02
 		// call programOverview Method in main
 		programOverview();
 
-		// finalize test Animal Class
-		Animals animal1 = new Animals("Freya", "Cat", 18.00, 1.90);
-		animal1.displayAnimalAnalysis("Sofia's Rescue", 6, 1);
+		RescueCenter rescue = new RescueCenter("Sofia's Rescue", 3, 6);
+		Animals animal1 = new Animals("Luna", "Dog", 20.0, 1.50);
+		Animals animal2 = new Animals("Pip", "Bird", 0.8, 0.10);
+		Animals animal3 = new Animals("Rex", "Dog", 100.0, 3.00);
+
+		rescue.addAnimal(animal1);
+		rescue.addAnimal(animal2);
+		rescue.addAnimal(animal3);
+
+		rescue.displayRescueCenterAnimalSummary();
+
 	}// end of main
 
 	/**
@@ -108,14 +116,11 @@ class Animals
 	}// end of weightCategory Method
 
 	/**
-	 * @param rescueName1, maxNumAnimals1, animalCount1
-	 * @return Method is void, only purpose is to display data to the console
+	 * @return Method is void, only purpose is to display data to the console by
+	 *         accumulating data from the Animal Class var
 	 */
-	public void displayAnimalAnalysis(String rescueName1, int maxNumAnimals1, int animalCount1)
+	public void accumlateAnimalClassAnalysis()
 	{// start of Method
-		System.out.println("========== " + rescueName1 + " summary ==========");
-		System.out.println("Max number of animals that the rescue holds: " + maxNumAnimals1);
-		System.out.println("Current number of animals at the rescue: " + animalCount1 + "\n");
 		System.out.println("Name: " + name);
 		System.out.println("Species: " + species);
 		System.out.println("Weight: " + weight);
@@ -137,8 +142,7 @@ class RescueCenter
 	RescueCenter(String rescueName, int animalCount, int maxNumAnimals)
 	{// constructor for instance variables
 		this.rescueName = rescueName;
-		this.animalCount = animalCount;
-		animalCount = 0;
+		this.animalCount = 0;
 		this.maxNumAnimals = maxNumAnimals;
 		animal = new Animals[maxNumAnimals];
 	}
@@ -154,9 +158,8 @@ class RescueCenter
 	}
 
 	/**
-	 * @param animal1
-	 * @param animalCount1 Method will store an object in animal Array by the
-	 *                     incrementing of animalCount value index
+	 * @param animal1 Method will store an object in animal Array by the
+	 *                incrementing of animalCount value index
 	 */
 	public void addAnimal(Animals animal1)
 	{
@@ -174,15 +177,44 @@ class RescueCenter
 		} // so this will display to console
 	}// end of addAnimal Method
 
-	public void displayAnimalResults()
+	/**
+	 * @return Method is void, only purpose is to display the instance vars apart of
+	 *         the RescueCenter Class & all of the data in the
+	 *         accumlateAnimalClassAnalysis Method from the Animals Class by the for
+	 *         loop incrementing through each animal Object Array
+	 */
+	public void displayRescueCenterAnimalSummary()
 	{
+		System.out.println("========== " + rescueName + " summary ==========");
+		System.out.println("Max number of animals that the rescue holds: " + maxNumAnimals);
+		System.out.println("Current number of animals at the rescue: " + animalCount + "\n");
+		// instance var from RescueCenter Class will display once
 
-	}
+		for (int index = 0; index < animalCount; index++)
+		{// the data inside the accumlateAnimalClassAnalysis Method will display by
+			// incrementing through each animal Object Array
+			animal[index].accumlateAnimalClassAnalysis();
+		} // end of for loop
+	}// end of displayRescueCenterAnimalSummary
 
+	/**
+	 * @param
+	 * @return double totalWklyFood Method calculates each animal objects' weekly
+	 *         food amount
+	 */
 	public double calculateTotalWklyFood()
-	{
-		return 0.0;
-	}
+	{// start of Method
+		double totalWklyFood = 0.0;
+		// declare var to store calculate value
+		for (int index = 0; index <= animalCount; index++)
+		{// will loop through each stored animal Object til the last one
+			totalWklyFood += animal[index].calculateWklyFood();
+			// uses Animal Class method to add each animal Objects' weekly food amount into
+			// the var
+		} // end of for loop
+
+		return totalWklyFood;
+	}// end of calculateTotalWklyFood Method
 
 	public double calculateAvgDailyFood()
 	{
