@@ -16,10 +16,36 @@ public class AnimalRescue02
 
 		// Test 1: rescue2.txt
 		String fileName = "rescue2.txt";
-		// declares a String var identified as the input text file name
-		RescueCenter rescue = new RescueCenter("Sofia's Rescue", 6);
-		// construct RescueCenter object identified as rescue
-		rescueSetUp(fileName, rescue);
+		try
+		{
+			// declares a String var identified as the input text file name
+			RescueCenter rescue = new RescueCenter("Sofia's Rescue", 6);
+			// construct RescueCenter object identified as rescue
+			System.out.println("\nReading file: " + fileName);
+			rescueSetUp(fileName, rescue);
+			runAnalysis(rescue);
+			System.out.println("Ending Analysis for: " + rescue.getRescueName() + ("\n"));
+		} catch (FileNotFoundException exception)
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+
+		programOverview();
+
+		// Test 2: rescue1.txt
+		fileName = "rescue1.txt";
+		try
+		{
+			RescueCenter rescue = new RescueCenter("The CS Rescue", 4);
+			System.out.println("\nReading file: " + fileName);
+			rescueSetUp(fileName, rescue);
+			runAnalysis(rescue);
+			System.out.println("Ending Analysis for: " + rescue.getRescueName() + ("\n"));
+		} catch (FileNotFoundException exception)
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+		System.out.println("\nEnd of program");
 	}// end of main
 
 	/**
@@ -46,6 +72,18 @@ public class AnimalRescue02
 		fileScanner.close();
 		// close fileScanner
 	}// end of rescueSetUp Method
+
+	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
+	{// start of Method
+		rescue.displayRescueCenterAnimalSummary();
+		System.out.println("\n========== " + rescue.getRescueName() + " Food Analysis ==========");
+		System.out.println("Total number of animals: " + rescue.getAnimalCount());
+		System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWklyFood());
+		double avgDailyFood = rescue.calculateAvgDailyFood();
+		System.out.printf("Average daily food amount: %.2f cups%n", avgDailyFood);
+		rescue.displayAnimalsAtOrAboveAvgDF();
+		System.out.println("========================================");
+	}// end of runAnalysis Method
 
 	/**
 	 * Methods purpose is to display the programs overview.
@@ -230,7 +268,7 @@ class RescueCenter
 	{// start of Method
 		double totalWklyFood = 0.0;
 		// declare var to store the calculated value
-		for (int index = 0; index <= animalCount; index++)
+		for (int index = 0; index < animalCount; index++)
 		{// will loop through each stored animal Object til the last one
 			totalWklyFood += animal[index].calculateWklyFood();
 			// uses Animal Class method to add each animal Objects' weekly food amount into
@@ -260,17 +298,6 @@ class RescueCenter
 		// rescue
 		return avgDailyFood;
 	}// end of calculateAvgDailyFood Method
-
-	/**
-	 * @return Method is void Methods purpose is to display the the total weekly
-	 *         food amount value.
-	 */
-	public void displayRescueCenterAnalysis()
-	{// start of Method
-		double totalWklyFood = calculateTotalWklyFood();
-		// calls calculateTotalWklyFood Method to use returned var
-		System.out.println("Total weekly food required: " + totalWklyFood + " cups");
-	}// end of displayRescueCenterAnalysis
 
 	/**
 	 * @return Method is void Methods purpose is to display the animals at the
