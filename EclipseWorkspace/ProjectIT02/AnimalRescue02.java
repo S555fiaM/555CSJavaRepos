@@ -133,9 +133,6 @@ class Animals
 	}// end of displayAnimalAnalysis Method
 }// end of Animals Class
 
-/**
- * 
- */
 class RescueCenter
 {// start of RescueCenter Class
 //declare instance variables(attributes) of a RescueCenter
@@ -242,28 +239,37 @@ class RescueCenter
 		return avgDailyFood;
 	}// end of calculateAvgDailyFood Method
 
-	
-	
-	
 	/**
-	 * @return Method is void
-	 * Methods purpose is to display the animals at the rescue who are above or at the avg daily food amount.
+	 * @return Method is void Methods purpose is to display the the total weekly
+	 *         food amount value.
+	 */
+	public void displayRescueCenterAnalysis()
+	{// start of Method
+		double totalWklyFood = calculateTotalWklyFood();
+		// calls calculateTotalWklyFood Method to use returned var
+		System.out.println("Total weekly food required: " + totalWklyFood + " cups");
+	}// end of displayRescueCenterAnalysis
+
+	/**
+	 * @return Method is void Methods purpose is to display the animals at the
+	 *         rescue who are above or at the avg daily food amount.
 	 */
 	public void displayAnimalsAtOrAboveAvgDF()
-	{//start of Method
-	double avgDailyFood = calculateAvgDailyFood();
-	//calls calculateAvgDailyFood Method to use returned var
-	System.out.println("Average daily food amount: " + avgDailyFood);
-	System.out.println("Animals at or above the average daily food amount:");
-	
-	for (int index = 0; index < animalCount; index++)
-	{//start of for loop
-		if (animal[index].getDailyFoodAmount() >= avgDailyFood)
-		{//if the avgDailyFood value stored in the animal Object Array is greater than or equal to the avg
-			System.out.println(animal[index].getName() + ": " + animal[index].getDailyFoodAmount() + " cups");
-		}//end of one way if statement
-	}//end of for loop
-	}//end of Method
+	{// start of Method
+		double avgDailyFood = calculateAvgDailyFood();
+		// calls calculateAvgDailyFood Method to use returned var
+		System.out.println("Average daily food amount: " + avgDailyFood);
+		System.out.println("Animals at or above the average daily food amount:");
+
+		for (int index = 0; index < animalCount; index++)
+		{// start of for loop
+			if (animal[index].getDailyFoodAmount() >= avgDailyFood)
+			{// if the avgDailyFood value stored in the animal Object Array is greater than
+				// or equal to the avg
+				System.out.println(animal[index].getName() + ": " + animal[index].getDailyFoodAmount() + " cups");
+			} // end of one way if statement
+		} // end of for loop
+	}// end of Method
 
 	public void writeAnimalsToFile()
 	{
